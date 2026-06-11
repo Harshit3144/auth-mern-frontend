@@ -22,7 +22,9 @@ function Home() {
 
     const fetchProducts = async () => {
         try {
-            const url = "http://localhost:8080/products";
+            const API_URL = process.env.REACT_APP_API_URL;
+            
+            const url = `${API_URL}/products`;
             const headers = {
                 headers: {
                     'Authorization': localStorage.getItem('token')

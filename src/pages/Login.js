@@ -26,7 +26,8 @@ function Login() {
             return handleError('name,email and password are required')
         }
         try{
-            const url = "http://localhost:8080/auth/login";
+            const API_URL = process.env.REACT_APP_API_URL;
+            const url = `${API_URL}/auth/login`;
             const response = await fetch(url,{
                 method:"POST",
                 headers:{
@@ -41,7 +42,7 @@ function Login() {
                 localStorage.setItem('token',jwtToken);
                 localStorage.setItem('loggedInUser',name);
                 setTimeout(()=>{
-                    navigate('https://zerodha-dashboard-phi-liart.vercel.app/')
+                    navigate('/home')
                 },1000)
             }else if (error){
                 const details = error?.details[0].message;
