@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ToastContainer} from 'react-toastify';
 import { handleError, handleSuccess } from '../utils';
 
@@ -9,8 +9,8 @@ function Login() {
         email: '',
         password: ''
     })
-
-    const navigate = useNavigate();
+    // {Link , useNavigate}
+    // const navigate = useNavigate();
     const handleChange = (e) => {
         const { name, value } = e.target;
         console.log(name, value);
@@ -42,7 +42,7 @@ function Login() {
                 localStorage.setItem('token',jwtToken);
                 localStorage.setItem('loggedInUser',name);
                 setTimeout(()=>{
-                    navigate('/home')
+                    window.location.href = "https://zerodha-dashboard-phi-liart.vercel.app/";
                 },1000)
             }else if (error){
                 const details = error?.details[0].message;
